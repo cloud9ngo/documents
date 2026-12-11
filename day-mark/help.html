@@ -50,6 +50,7 @@
     <a href="#notify">Reminders</a>
     <a href="#years">Years &amp; repeating</a>
     <a href="#details">Details, edit, delete</a>
+    <a href="#groups">Groups</a>
     <a href="#types">Event types</a>
     <a href="#csv">Import &amp; export</a>
     <a href="#backup">Backup</a>
@@ -76,10 +77,11 @@
     number of completed years in brackets, for example <em>Birthday (30)</em>.</p>
     <table>
       <tr><th>&lsaquo; &rsaquo; arrows</th><td>Go to the previous or next month.</td></tr>
-      <tr><th>Today</th><td>Jump back to the current month (shown when you are in another month).</td></tr>
+      <tr><th>Today</th><td>Shows today's date (for example <em>11 Dec</em>) under the word Today. Tap it to jump back to the current month when you are in another month.</td></tr>
+      <tr><th>Group chips</th><td>Under the month: <em>All</em>, <em>Family</em>, <em>Friends</em>, <em>Office</em> and your own groups. Tap one to see only the people in that group; tap it again to see everyone.</td></tr>
       <tr><th>Search (magnifier)</th><td>Type a name to find matching events from any month. Tap the cross to close.</td></tr>
       <tr><th>Info (i)</th><td>The About page: remove ads, feedback, help and privacy policy.</td></tr>
-      <tr><th>Settings (gear)</th><td>Dark theme, reminder time, event types, and import/export.</td></tr>
+      <tr><th>Settings (gear)</th><td>Dark theme, reminder time, groups, event types, and import/export.</td></tr>
       <tr><th>TODAY badge</th><td>Events falling on today's date have a coloured border, a tinted background and a TODAY badge. All of today's events are highlighted. Today is taken from your phone's date.</td></tr>
     </table>
   </section>
@@ -90,8 +92,9 @@
     <ol>
       <li>Tap <strong>+</strong>.</li>
       <li>Enter the <strong>name</strong> (required), for example <em>Rahul</em> or <em>Anu &amp; Raj</em>.</li>
-      <li>Enter the <strong>Day (DD)</strong> and <strong>Month (MM)</strong> as numbers. The <strong>Year (YYYY)</strong> is optional.</li>
+      <li>Enter the <strong>Day (DD)</strong> and <strong>Month (MM)</strong> as numbers. The cursor jumps to the next box by itself as soon as a number is complete. The <strong>Year (YYYY)</strong> is optional.</li>
       <li>Choose the <strong>event type</strong>.</li>
+      <li>Choose a <strong>group</strong> (Family, Friends, Office, or <em>New group&hellip;</em> to create one), or leave <em>No group</em>.</li>
       <li>Leave <strong>Repeat yearly</strong> on for events that come every year, or turn it off for a one-time event.</li>
       <li>Tick <strong>Send notification</strong> if you want a phone reminder on the day.</li>
       <li>Add <strong>notes</strong> if you like, then tap <strong>Save</strong>.</li>
@@ -105,7 +108,7 @@
     <h2>Reminders (notifications)</h2>
     <p>Tick <strong>Send notification</strong> when adding or editing an event and Day Mark will send a notification to your phone on that day, for example <em>Today: Rahul – Birthday (31)</em>. The first time you tick it, Android asks permission to show notifications; tap <strong>Allow</strong>.</p>
     <table>
-      <tr><th>When</th><td>At 9:00 AM by default. Change it in <strong>Settings &rarr; Reminder time</strong>; it applies to all reminders. Android may deliver it a few minutes late to save battery.</td></tr>
+      <tr><th>When</th><td>At 7:00 AM by default. Change it in <strong>Settings &rarr; Reminder time</strong>; it applies to all reminders. Android may deliver it a few minutes late to save battery.</td></tr>
       <tr><th>Repeating events</th><td>The reminder comes every year. One-time events remind you once.</td></tr>
       <tr><th>Works offline</th><td>Reminders are created on your phone, with no internet and no account.</td></tr>
     </table>
@@ -129,6 +132,12 @@
     <p>Tap any event card to open its details: type, full original date, completed
     years as of today, repeat setting and notes. Use the pencil to <strong>edit</strong>
     and the bin to <strong>delete</strong>. Deleting asks you to confirm first.</p>
+  </section>
+
+  <section id="groups">
+    <h2>Groups</h2>
+    <p>Groups let you sort people into Family, Friends, Office and anything else you like. Pick a group when you add or edit an event, and use the chips under the month on Home to show just one group. The group name also appears on each card and in the event details.</p>
+    <p>Day Mark starts with <em>Family</em>, <em>Friends</em> and <em>Office</em>. Add your own with <strong>New group  <section id="types">hellip;</strong> in the event form, or manage them in <strong>Settings &rarr; Groups</strong>, where you can add, rename or delete groups. Deleting a group never deletes people; they just have no group. Groups are included when you export and import CSV files.</p>
   </section>
 
   <section id="types">
@@ -158,13 +167,14 @@
     <strong>Import</strong>.</p>
     <p>File columns:</p>
 <pre>Name,Day,Month,Year,Type,RepeatYearly,Notes,Notify
-Rahul,15,12,1995,Birthday,TRUE,Likes cake,TRUE
-Anu,20,12,,Birthday,TRUE,,FALSE</pre>
+Rahul,15,12,1995,Birthday,TRUE,Likes cake,TRUE,Family
+Anu,20,12,,Birthday,TRUE,,FALSE,Friends</pre>
     <table>
       <tr><th>Year</th><td>Leave blank if unknown. A blank year stays blank; the current year is never filled in.</td></tr>
       <tr><th>Type</th><td>Birthday, Wedding or Death, or the name of one of your own types. A type name the app does not know is created automatically.</td></tr>
       <tr><th>RepeatYearly</th><td>TRUE or FALSE. One-time events (FALSE) need a year.</td></tr>
       <tr><th>Notify</th><td>Optional. TRUE turns on the reminder notification for that event.</td></tr>
+      <tr><th>Group</th><td>Optional. The group name, for example Family. A group the app does not know is created automatically.</td></tr>
     </table>
     <div class="tip">An event counts as a duplicate when name, day, month, year and type all match.</div>
   </section>
