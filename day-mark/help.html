@@ -77,14 +77,14 @@
     number of completed years in brackets, for example <em>Birthday (30)</em>.</p>
     <table>
       <tr><th>&lsaquo; &rsaquo; arrows</th><td>Go to the previous or next month.</td></tr>
-      <tr><th>Today</th><td>Shows today's date (for example <em>11 Dec</em>) under the word Today. Tap it to jump back to the current month when you are in another month.</td></tr>
+      <tr><th>Today</th><td>Shows today's date (for example <em>11 Dec</em>) under the word Today. Today's events are listed first. Tap it to jump back to the current month when you are in another month.</td></tr>
       <tr><th>Group chips</th><td>Under the month: <em>All</em>, <em>Family</em>, <em>Friends</em>, <em>Office</em> and your own groups. Tap one to see only the people in that group; tap it again to see everyone.</td></tr>
       <tr><th>Search (magnifier)</th><td>Type a name to find matching events from any month. Tap the cross to close.</td></tr>
       <tr><th>Info (i)</th><td>The About page: remove ads, feedback, help and privacy policy.</td></tr>
-      <tr><th>Settings (gear)</th><td>Dark theme, reminder time, groups, event types, and import/export.</td></tr>
+      <tr><th>Settings (gear)</th><td>Dark theme, reminder time, groups, event types, import, export, and delete events.</td></tr>
       <tr><th>Countdown</th><td>An event that is 1 to 6 days away shows a number on the right of its card, for example <em>3 DAYS</em> or <em>1 DAY</em>, so you can see what is coming up. It also shows in search results. Events further away show no countdown.</td></tr>
       <tr><th>Opens on this month</th><td>Each time you open Day Mark, or come back to it from another app, it shows the current month.</td></tr>
-      <tr><th>TODAY badge</th><td>Events falling on today's date have a coloured border, a tinted background and a TODAY badge. All of today's events are highlighted. Today is taken from your phone's date.</td></tr>
+      <tr><th>TODAY badge</th><td>Events falling on today's date have a coloured border, a tinted background and a TODAY badge. All of today's events are highlighted and shown at the top of the list. Today is taken from your phone's date.</td></tr>
     </table>
   </section>
 
@@ -164,12 +164,14 @@
     <figure class="shot"><img src="images/05-import-preview.png" alt="Import preview with errors and duplicates" loading="lazy"><figcaption>Import preview with errors and duplicates</figcaption></figure>
     <p><strong>Export</strong> (Settings &rarr; Export events) shows all your events with tick boxes. Everything is ticked to start with; untick the ones you do not want, or use <em>Clear all</em> and tick just a few (the search box helps). Tap <strong>Export N</strong> to create one CSV file with the chosen events and open the share sheet, so you can save it to Drive, email it or keep it as a backup.</p>
     <figure class="shot" style="clear:right"><img src="images/09-export-select.png" alt="Choose events to export" loading="lazy"><figcaption>Choose events to export</figcaption></figure>
-    <p><strong>Import</strong> (Settings &rarr; Import events) lets you pick a CSV file. A preview
+    <p><strong>Export by group:</strong> on the Export screen tap a group chip (for example <em>Family</em>) to tick just that group's events, then tap <strong>Export N</strong>. The file is named after the group.</p>
+    <p><strong>Delete many events:</strong> Settings &rarr; Delete events. Tick events (nothing is ticked to start with), or tap a group chip to tick a whole group, then tap <strong>Delete N</strong> and confirm. This cannot be undone, so export a backup first if unsure.</p>
+    <p><strong>Import</strong> (Settings &rarr; Import events) lets you pick a CSV file (comma, semicolon or tab separated). If the file is empty, has only a header row, or is not a Day Mark file, a message explains why. Otherwise a preview
     shows every row first, with errors explained and duplicates marked. Turn
     <em>Skip duplicates</em> on to avoid adding events you already have, then tap
     <strong>Import</strong>.</p>
     <p>File columns:</p>
-<pre>Name,Day,Month,Year,Type,RepeatYearly,Notes,Notify
+<pre>Name,Day,Month,Year,Type,RepeatYearly,Notes,Notify,Group
 Rahul,15,12,1995,Birthday,TRUE,Likes cake,TRUE,Family
 Anu,20,12,,Birthday,TRUE,,FALSE,Friends</pre>
     <table>
