@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ExpenseBook – Help</title>
+<style>
+  :root { --primary:#4c5a92; --accent:#6371ae; --bg:#faf8f5; --card:#ecedf8; --text:#1b1b21; --muted:#5f6070; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--text); background:var(--bg); line-height:1.6; }
+  header { background:linear-gradient(135deg,var(--accent),var(--primary)); color:#fff; padding:40px 20px; text-align:center; }
+  header h1 { margin:0 0 6px; font-size:2rem; }
+  header p { margin:0; opacity:.9; }
+  main { max-width:1000px; margin:0 auto; padding:8px 20px 48px; }
+  nav { background:var(--card); border-radius:14px; padding:14px 20px; margin:24px 0; }
+  nav a { color:var(--primary); text-decoration:none; margin-right:14px; white-space:nowrap; display:inline-block; }
+  nav a:hover { text-decoration:underline; }
+  section { margin:40px 0; }
+  h2 { color:var(--primary); border-bottom:2px solid var(--card); padding-bottom:6px; }
+  .step { display:flex; gap:28px; align-items:flex-start; flex-wrap:wrap; }
+  .step .text { flex:1 1 320px; min-width:0; }
+  figure { margin:0; flex:0 0 auto; width:240px; max-width:100%; }
+  figure img { width:100%; height:auto; border-radius:18px; border:1px solid #d6d3e2; box-shadow:0 4px 14px rgba(0,0,0,.12); display:block; }
+  figcaption { font-size:.85rem; color:var(--muted); text-align:center; margin-top:6px; }
+  table { border-collapse:collapse; width:100%; margin:12px 0; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid #e0dde9; vertical-align:top; }
+  th { background:var(--card); }
+  code { background:var(--card); padding:1px 5px; border-radius:4px; }
+  .tip { background:var(--card); border-left:4px solid var(--primary); padding:10px 14px; border-radius:8px; margin:14px 0; }
+  footer { text-align:center; color:var(--muted); font-size:.9rem; padding:24px 20px 40px; }
+  a { color:var(--primary); }
+  @media (max-width:640px) {
+    header h1 { font-size:1.6rem; }
+    .step { flex-direction:column; align-items:center; }
+    .step .text { flex-basis:auto; width:100%; }
+    figure { width:min(260px,70vw); }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>ExpenseBook – Help</h1>
+  <p>Just enter what you spent and how much. Everything else is automatic.</p>
+  <p style="font-size:.9em;opacity:.85">Version 1.1.0 &middot; Last updated 14 December 2026</p>
+</header>
+<main>
+  <nav aria-label="Contents">
+    <a href="#start">Getting started</a>
+    <a href="#add">Add an expense</a>
+    <a href="#delete">Delete and undo</a>
+    <a href="#days">Move between days</a>
+    <a href="#reports">Reports</a>
+    <a href="#share">Share a month</a>
+    <a href="#search">Search</a>
+    <a href="#backup">Backup and import</a>
+    <a href="#about">About</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+
+  <section id="start">
+    <h2>Getting started</h2>
+    <div class="step">
+      <div class="text">
+        <p>When you open the app, a short loading page appears and then today's expenses open.</p>
+        <p>The menu under the app name has five tabs:</p>
+        <table>
+          <tr><th>Daily</th><td>Add and see the expenses of one day.</td></tr>
+          <tr><th>Reports</th><td>Totals for every month of a year, and day by day.</td></tr>
+          <tr><th>Search</th><td>Find an expense by name on any date.</td></tr>
+          <tr><th>Backup</th><td>Export your expenses to a file, or import them.</td></tr>
+          <tr><th>About</th><td>Version, a way to send feedback, and links to this help page and the privacy policy.</td></tr>
+        </table>
+        <div class="tip">ExpenseBook needs no account and no internet. Your expenses stay on your phone.</div>
+      </div>
+      <figure><img src="images/01-loading.png" alt="Loading page of ExpenseBook" loading="lazy"><figcaption>Loading page</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="add">
+    <h2>Add an expense</h2>
+    <div class="step">
+      <div class="text">
+        <p>At the bottom of the Daily tab, type what you spent on (for example <em>Croissant</em>) and the amount (for example <em>2.80</em>), then tap <strong>Add</strong>.</p>
+        <ul>
+          <li>Both boxes are needed, and the amount must be more than zero.</li>
+          <li>On the keyboard, <strong>Next</strong> moves from the name to the amount, and <strong>Done</strong> adds the expense.</li>
+          <li>The boxes clear after adding, so you can enter the next one straight away.</li>
+          <li>An expense goes on the date shown at the top. To record something for another day, change the date first.</li>
+          <li>The total for the day updates immediately. There is no currency symbol, so the numbers suit any country.</li>
+          <li>You can type a decimal point or a decimal comma: <code>12.50</code> and <code>12,50</code> mean the same.</li>
+        </ul>
+      </div>
+      <figure><img src="images/02-daily.png" alt="Daily screen with Croissant, Espresso, Metro ticket and a bakery purchase" loading="lazy"><figcaption>The Daily tab</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="delete">
+    <h2>Delete and undo</h2>
+    <div class="step">
+      <div class="text">
+        <p>Tap the red bin next to an expense. The app asks you to confirm, so nothing is lost by accident.</p>
+        <p>After you delete, a message appears at the bottom with an <strong>Undo</strong> button. Tap it within a few seconds to bring the expense back exactly as it was.</p>
+      </div>
+      <figure><img src="images/03-delete.png" alt="Confirmation before deleting Espresso" loading="lazy"><figcaption>Confirming a delete</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="days">
+    <h2>Move between days</h2>
+    <div class="text">
+      <ul>
+        <li>Use the arrows on either side of the date to go to the previous or next day.</li>
+        <li>Tap the date or <strong>Choose date</strong> to pick any date from a calendar.</li>
+        <li>Tap <strong>Today</strong> to come back to the current day. Today is highlighted so you always know where you are.</li>
+        <li>Future dates are fine. They show an empty list until you add something.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="reports">
+    <h2>Reports</h2>
+    <div class="step">
+      <div class="text">
+        <p>The <strong>Reports</strong> tab shows all 12 months of a year with the total for each month and the number of days on which you recorded something. Months with nothing recorded are greyed out. The large card on top is the total for the whole year.</p>
+        <p>Choose another year with the arrows or the year list.</p>
+        <p>Tap a month to see it day by day. Days without expenses show 0.00. Tap a day to see its expenses, and use the back arrow to return to the month. The arrows beside the month name move to the previous or next month.</p>
+      </div>
+      <figure><img src="images/04-reports.png" alt="Yearly report with a total for each month" loading="lazy"><figcaption>Year report</figcaption></figure>
+      <figure><img src="images/05-month.png" alt="Day-by-day view of December" loading="lazy"><figcaption>Month, day by day</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="share">
+    <h2>Share a month</h2>
+    <div class="step">
+      <div class="text">
+        <p>Open a month in Reports and tap <strong>Share this month</strong>. Choose how to send it:</p>
+        <table>
+          <tr><th>Share as message</th><td>A readable list, day by day with totals. Good for WhatsApp, for example to send the month's list to Sofia.</td></tr>
+          <tr><th>Share as spreadsheet (CSV)</th><td>A file that opens in Excel or Google Sheets. Good for email.</td></tr>
+        </table>
+        <p>Your phone then shows its usual share menu, where you pick the app and the person. The button is greyed out for a month without expenses.</p>
+      </div>
+      <figure><img src="images/06-share.png" alt="Choosing between message and spreadsheet" loading="lazy"><figcaption>Share options</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="search">
+    <h2>Search</h2>
+    <div class="step">
+      <div class="text">
+        <p>Type part of a name, such as <em>coffee</em>. The app searches <strong>all dates</strong>, ignores capital letters, and lists each match with its date and amount. The total of all matches is shown above the list.</p>
+        <p>Tap a result to open that day. If nothing matches, the app says so; try a shorter word.</p>
+      </div>
+      <figure><img src="images/07-search.png" alt="Search results for coffee" loading="lazy"><figcaption>Search</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="backup">
+    <h2>Backup and import</h2>
+    <div class="step">
+      <div class="text">
+        <h3>Export</h3>
+        <p>Tap <strong>Export CSV</strong> and choose where to save the file. It is named like <code>daily_expenses_2026-12-14.csv</code> and holds all your expenses. Do this regularly: it is your backup, and it is the way to move your expenses to a new phone.</p>
+        <h3>Import</h3>
+        <p>Tap <strong>Import CSV</strong> and choose a file. The app first shows what it found: how many new records, how many are already saved, and any rows it cannot read. Nothing is saved until you tap <strong>Import</strong>.</p>
+        <ul>
+          <li>Records you already have are skipped, so importing the same file twice adds nothing.</li>
+          <li>Your existing expenses are never changed or removed by an import.</li>
+        </ul>
+      </div>
+      <figure><img src="images/08-backup.png" alt="Backup tab with Export CSV and Import CSV" loading="lazy"><figcaption>Backup tab</figcaption></figure>
+      <figure><img src="images/09-import.png" alt="Import preview listing Pizza in Naples and Souvenirs from Vienna" loading="lazy"><figcaption>Import preview</figcaption></figure>
+    </div>
+    <h3>File format</h3>
+    <p>The first row must name three columns: <code>Date</code>, <code>Expense Name</code> and <code>Amount</code>. They can be in any order. Dates can be written <code>2026-01-04</code> or day first, <code>04-01-2026</code> or <code>04/01/2026</code>.</p>
+    <table>
+      <tr><th>Date</th><th>Expense Name</th><th>Amount</th></tr>
+      <tr><td>2026-01-04</td><td>Pizza in Naples</td><td>14.50</td></tr>
+      <tr><td>2026-01-05</td><td>Bus ticket</td><td>2.70</td></tr>
+      <tr><td>2026-01-06</td><td>Souvenirs from Vienna</td><td>23.00</td></tr>
+    </table>
+  </section>
+
+  <section id="about">
+    <h2>About</h2>
+    <div class="step">
+      <div class="text">
+        <p>The About tab shows the app version and a short description, then:</p>
+        <table>
+          <tr><th>Your data</th><td>A reminder that your expenses stay on your phone.</td></tr>
+          <tr><th>Feedback</th><td>Send your suggestions to the developer. <strong>Send email</strong> opens your email app with the address filled in; <strong>Copy email</strong> copies the address so you can paste it anywhere.</td></tr>
+          <tr><th>Help and Privacy Policy</th><td>Open this help page and the privacy policy in your web browser.</td></tr>
+        </table>
+      </div>
+      <figure><img src="images/10-about.png" alt="About tab with the logo, version, description and feedback card" loading="lazy"><figcaption>About tab</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>Questions and answers</h2>
+    <h3>Where are my expenses stored?</h3>
+    <p>Only on your phone, inside the app. They are not sent anywhere unless you export or share them. If your phone's backup is turned on, the phone's own backup may include them.</p>
+    <h3>What happens if I uninstall the app or change phones?</h3>
+    <p>Uninstalling deletes the expenses stored in the app. Export a CSV first, then import it on the new phone.</p>
+    <h3>Can I change an expense after adding it?</h3>
+    <p>Not yet. Delete the entry and add it again with the correct details.</p>
+    <h3>Why is there no currency symbol?</h3>
+    <p>So the app suits any country. Use whatever currency you like; the numbers are simply amounts.</p>
+    <h3>An imported row was skipped. Why?</h3>
+    <p>The preview lists the line number and the reason: an invalid date, a missing name or an amount that is not more than zero. Correct the file and import again; rows that were already imported are skipped automatically.</p>
+    <h3>I tapped Delete by mistake.</h3>
+    <p>Tap <strong>Undo</strong> in the message that appears at the bottom straight after deleting.</p>
+    <h3>How do I contact the developer?</h3>
+    <p>Open the About tab and tap <strong>Send email</strong>, or <strong>Copy email</strong> to paste the address into your own email app.</p>
+    <h3>Who can see my expenses?</h3>
+    <p>Nobody but you. Read the <a href="index.html">Privacy Policy</a>.</p>
+  </section>
+</main>
+<footer>
+  ExpenseBook 1.1.0 &middot; Last updated 14 December 2026 &middot; cloud9ngo &middot; <a href="index.html">Privacy Policy</a>
+</footer>
+</body>
+</html>
