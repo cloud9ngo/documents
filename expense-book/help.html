@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ExpenseBook – Help</title>
 <style>
-  :root { --primary:#4c5a92; --accent:#6371ae; --bg:#faf8f5; --card:#ecedf8; --text:#1b1b21; --muted:#5f6070; }
+  :root { --primary:#0f766e; --accent:#14a193; --bg:#f5f9f8; --card:#e0f2ee; --text:#1b1f1e; --muted:#58706c; }
   * { box-sizing: border-box; }
   body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--text); background:var(--bg); line-height:1.6; }
   header { background:linear-gradient(135deg,var(--accent),var(--primary)); color:#fff; padding:40px 20px; text-align:center; }
@@ -20,10 +20,10 @@
   .step { display:flex; gap:28px; align-items:flex-start; flex-wrap:wrap; }
   .step .text { flex:1 1 320px; min-width:0; }
   figure { margin:0; flex:0 0 auto; width:240px; max-width:100%; }
-  figure img { width:100%; height:auto; border-radius:18px; border:1px solid #d6d3e2; box-shadow:0 4px 14px rgba(0,0,0,.12); display:block; }
+  figure img { width:100%; height:auto; border-radius:18px; border:1px solid #cfe0dc; box-shadow:0 4px 14px rgba(0,0,0,.12); display:block; }
   figcaption { font-size:.85rem; color:var(--muted); text-align:center; margin-top:6px; }
   table { border-collapse:collapse; width:100%; margin:12px 0; }
-  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid #e0dde9; vertical-align:top; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid #d9e6e3; vertical-align:top; }
   th { background:var(--card); }
   code { background:var(--card); padding:1px 5px; border-radius:4px; }
   .tip { background:var(--card); border-left:4px solid var(--primary); padding:10px 14px; border-radius:8px; margin:14px 0; }
@@ -41,7 +41,7 @@
 <header>
   <h1>ExpenseBook – Help</h1>
   <p>Just enter what you spent and how much. Everything else is automatic.</p>
-  <p style="font-size:.9em;opacity:.85">Version 1.1.0 &middot; Last updated 14 December 2026</p>
+  <p style="font-size:.9em;opacity:.85">Version 1.4.0 &middot; Last updated 15 December 2026</p>
 </header>
 <main>
   <nav aria-label="Contents">
@@ -52,7 +52,8 @@
     <a href="#reports">Reports</a>
     <a href="#share">Share a month</a>
     <a href="#search">Search</a>
-    <a href="#backup">Backup and import</a>
+    <a href="#backup">Settings, backup and import</a>
+    <a href="#ads">Ads</a>
     <a href="#about">About</a>
     <a href="#faq">FAQ</a>
   </nav>
@@ -62,15 +63,15 @@
     <div class="step">
       <div class="text">
         <p>When you open the app, a short loading page appears and then today's expenses open.</p>
-        <p>The menu under the app name has five tabs:</p>
+        <p>The app opens on the Daily screen. Four small icons at the top right open the other screens. Tap the open one again, or the logo, to come back to Daily.</p>
         <table>
-          <tr><th>Daily</th><td>Add and see the expenses of one day.</td></tr>
-          <tr><th>Reports</th><td>Totals for every month of a year, and day by day.</td></tr>
-          <tr><th>Search</th><td>Find an expense by name on any date.</td></tr>
-          <tr><th>Backup</th><td>Export your expenses to a file, or import them.</td></tr>
-          <tr><th>About</th><td>Version, a way to send feedback, and links to this help page and the privacy policy.</td></tr>
+          <tr><th>Daily (logo)</th><td>Add and see the expenses of one day.</td></tr>
+          <tr><th>Reports (bars icon)</th><td>Totals for every month of a year, and day by day.</td></tr>
+          <tr><th>Search (magnifier)</th><td>Find an expense by name on any date.</td></tr>
+          <tr><th>Settings (gear)</th><td>Light or dark theme, export, Google Drive backup, import, and clear all.</td></tr>
+          <tr><th>About (i)</th><td>Version, a way to send feedback, and links to this help page and the privacy policy.</td></tr>
         </table>
-        <div class="tip">ExpenseBook needs no account and no internet. Your expenses stay on your phone.</div>
+        <div class="tip">ExpenseBook needs no account. Your expenses stay on your phone. The free version shows one small ad at the top; you can remove it once and for all (see <a href="#ads">Ads</a>).</div>
       </div>
       <figure><img src="images/01-loading.png" alt="Loading page of ExpenseBook" loading="lazy"><figcaption>Loading page</figcaption></figure>
     </div>
@@ -80,17 +81,17 @@
     <h2>Add an expense</h2>
     <div class="step">
       <div class="text">
-        <p>At the bottom of the Daily tab, type what you spent on (for example <em>Croissant</em>) and the amount (for example <em>2.80</em>), then tap <strong>Add</strong>.</p>
+        <p>At the bottom of the Daily screen, type what you spent on (for example <em>Croissant</em>) and the amount (for example <em>2.80</em>), then tap <strong>Add</strong>.</p>
         <ul>
           <li>Both boxes are needed, and the amount must be more than zero.</li>
           <li>On the keyboard, <strong>Next</strong> moves from the name to the amount, and <strong>Done</strong> adds the expense.</li>
           <li>The boxes clear after adding, so you can enter the next one straight away.</li>
           <li>An expense goes on the date shown at the top. To record something for another day, change the date first.</li>
           <li>The total for the day updates immediately. There is no currency symbol, so the numbers suit any country.</li>
-          <li>You can type a decimal point or a decimal comma: <code>12.50</code> and <code>12,50</code> mean the same.</li>
+          <li>The amount box accepts numbers only, with up to two decimals. You can type a decimal point or a decimal comma: <code>12.50</code> and <code>12,50</code> mean the same.</li>
         </ul>
       </div>
-      <figure><img src="images/02-daily.png" alt="Daily screen with Croissant, Espresso, Metro ticket and a bakery purchase" loading="lazy"><figcaption>The Daily tab</figcaption></figure>
+      <figure><img src="images/02-daily.png" alt="Daily screen with Croissant, Espresso, Metro ticket and a bakery purchase" loading="lazy"><figcaption>The Daily screen</figcaption></figure>
     </div>
   </section>
 
@@ -110,8 +111,8 @@
     <div class="text">
       <ul>
         <li>Use the arrows on either side of the date to go to the previous or next day.</li>
-        <li>Tap the date or <strong>Choose date</strong> to pick any date from a calendar.</li>
-        <li>Tap <strong>Today</strong> to come back to the current day. Today is highlighted so you always know where you are.</li>
+        <li>Tap the date (it has a small calendar icon; months are shown short, such as Dec) to pick any date from a calendar.</li>
+        <li>When you are on another day, tap <strong>Back to today</strong> to return to the current day. The weekday line says <em>Today</em> when you are on the current day.</li>
         <li>Future dates are fine. They show an empty list until you add something.</li>
       </ul>
     </div>
@@ -123,10 +124,11 @@
       <div class="text">
         <p>The <strong>Reports</strong> tab shows all 12 months of a year with the total for each month and the number of days on which you recorded something. Months with nothing recorded are greyed out. The large card on top is the total for the whole year.</p>
         <p>Choose another year with the arrows or the year list.</p>
-        <p>Tap a month to see it day by day. Days without expenses show 0.00. Tap a day to see its expenses, and use the back arrow to return to the month. The arrows beside the month name move to the previous or next month.</p>
+        <p>Tap a month to see it day by day. Use the search box under the Share button to find an expense inside that month: the list then shows only the matches with their day, and a tap opens that day. Days without expenses show 0.00. Tap a day to see its expenses, and use the back arrow to return to the month. The arrows beside the month name move to the previous or next month.</p>
       </div>
       <figure><img src="images/04-reports.png" alt="Yearly report with a total for each month" loading="lazy"><figcaption>Year report</figcaption></figure>
       <figure><img src="images/05-month.png" alt="Day-by-day view of December" loading="lazy"><figcaption>Month, day by day</figcaption></figure>
+      <figure><img src="images/11-month-search.png" alt="Searching for coffee inside December" loading="lazy"><figcaption>Search inside a month</figcaption></figure>
     </div>
   </section>
 
@@ -157,11 +159,16 @@
   </section>
 
   <section id="backup">
-    <h2>Backup and import</h2>
+    <h2>Settings, backup and import</h2>
     <div class="step">
       <div class="text">
+        <p>Tap the <strong>gear</strong> icon at the top right to open Settings.</p>
+        <h3>Appearance</h3>
+        <p>Choose <strong>Auto</strong> (follows your phone), <strong>Light</strong> or <strong>Dark</strong>. The app remembers your choice.</p>
         <h3>Export</h3>
         <p>Tap <strong>Export CSV</strong> and choose where to save the file. It is named like <code>daily_expenses_2026-12-14.csv</code> and holds all your expenses. Do this regularly: it is your backup, and it is the way to move your expenses to a new phone.</p>
+        <h3>Back up to Google Drive</h3>
+        <p>Tap <strong>Back up to Drive</strong>. Your phone shows its share menu; choose <strong>Drive</strong> to keep the backup file in your own Google Drive. To restore, download the file from Drive and import it as below.</p>
         <h3>Import</h3>
         <p>Tap <strong>Import CSV</strong> and choose a file. The app first shows what it found: how many new records, how many are already saved, and any rows it cannot read. Nothing is saved until you tap <strong>Import</strong>.</p>
         <ul>
@@ -169,9 +176,13 @@
           <li>Your existing expenses are never changed or removed by an import.</li>
         </ul>
       </div>
-      <figure><img src="images/08-backup.png" alt="Backup tab with Export CSV and Import CSV" loading="lazy"><figcaption>Backup tab</figcaption></figure>
+      <figure><img src="images/08-settings.png" alt="Settings with the theme choice and Export CSV" loading="lazy"><figcaption>Settings</figcaption></figure>
+      <figure><img src="images/12-settings-more.png" alt="Settings with Google Drive backup, Import CSV and Clear all" loading="lazy"><figcaption>More in Settings</figcaption></figure>
+      <figure><img src="images/13-dark.png" alt="The Daily screen in the dark theme" loading="lazy"><figcaption>Dark theme</figcaption></figure>
       <figure><img src="images/09-import.png" alt="Import preview listing Pizza in Naples and Souvenirs from Vienna" loading="lazy"><figcaption>Import preview</figcaption></figure>
     </div>
+    <h3>Clear all expenses</h3>
+    <p>At the bottom of Settings, <strong>Clear all</strong> deletes every expense on your phone after you confirm. It cannot be undone, so export a backup first.</p>
     <h3>File format</h3>
     <p>The first row must name three columns: <code>Date</code>, <code>Expense Name</code> and <code>Amount</code>. They can be in any order. Dates can be written <code>2026-01-04</code> or day first, <code>04-01-2026</code> or <code>04/01/2026</code>.</p>
     <table>
@@ -182,18 +193,34 @@
     </table>
   </section>
 
+  <section id="ads">
+    <h2>Ads and Remove ads</h2>
+    <div class="step">
+      <div class="text">
+        <p>ExpenseBook is free. A small banner ad from Google AdMob appears at the very top of the screen, above the title, and only once it has loaded. Your expenses are never used for ads.</p>
+        <ul>
+          <li><strong>Remove ads:</strong> tap the small <em>Remove ads</em> link under the ad, or open the About screen and tap <strong>Remove ads</strong>. You pay once through Google Play; the app never sees your card details. The ad disappears at once.</li>
+          <li><strong>New phone or reinstall:</strong> open the About screen and tap <strong>Restore purchase</strong>, signed in to the same Google account.</li>
+          <li><strong>Ad privacy choices:</strong> in some countries (for example in the EU) the app asks for your consent first. You can change your answer later with <strong>Ad privacy choices</strong> in the About screen.</li>
+          <li>The ad needs internet. Without a connection no ad shows, and everything else works as usual.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <section id="about">
     <h2>About</h2>
     <div class="step">
       <div class="text">
-        <p>The About tab shows the app version and a short description, then:</p>
+        <p>The About screen shows the app version and a short description, then:</p>
         <table>
           <tr><th>Your data</th><td>A reminder that your expenses stay on your phone.</td></tr>
           <tr><th>Feedback</th><td>Send your suggestions to the developer. <strong>Send email</strong> opens your email app with the address filled in; <strong>Copy email</strong> copies the address so you can paste it anywhere.</td></tr>
+          <tr><th>Ads</th><td>Remove ads, Restore purchase, and Ad privacy choices where they apply.</td></tr>
           <tr><th>Help and Privacy Policy</th><td>Open this help page and the privacy policy in your web browser.</td></tr>
         </table>
       </div>
-      <figure><img src="images/10-about.png" alt="About tab with the logo, version, description and feedback card" loading="lazy"><figcaption>About tab</figcaption></figure>
+      <figure><img src="images/10-about.png" alt="About screen with the logo, version, description and feedback card" loading="lazy"><figcaption>About screen</figcaption></figure>
     </div>
   </section>
 
@@ -202,7 +229,7 @@
     <h3>Where are my expenses stored?</h3>
     <p>Only on your phone, inside the app. They are not sent anywhere unless you export or share them. If your phone's backup is turned on, the phone's own backup may include them.</p>
     <h3>What happens if I uninstall the app or change phones?</h3>
-    <p>Uninstalling deletes the expenses stored in the app. Export a CSV first, then import it on the new phone.</p>
+    <p>Uninstalling deletes the expenses stored in the app. Back up first (Export CSV, or Back up to Drive in Settings), then import the file on the new phone.</p>
     <h3>Can I change an expense after adding it?</h3>
     <p>Not yet. Delete the entry and add it again with the correct details.</p>
     <h3>Why is there no currency symbol?</h3>
@@ -212,13 +239,19 @@
     <h3>I tapped Delete by mistake.</h3>
     <p>Tap <strong>Undo</strong> in the message that appears at the bottom straight after deleting.</p>
     <h3>How do I contact the developer?</h3>
-    <p>Open the About tab and tap <strong>Send email</strong>, or <strong>Copy email</strong> to paste the address into your own email app.</p>
+    <p>Open the About screen (the <strong>i</strong> icon) and tap <strong>Send email</strong>, or <strong>Copy email</strong> to paste the address into your own email app.</p>
+    <h3>How do I use the dark theme?</h3>
+    <p>Tap the gear icon, then choose <strong>Dark</strong> (or <strong>Auto</strong> to follow your phone) under Appearance.</p>
+    <h3>Can I search inside one month?</h3>
+    <p>Yes. Open the month from Reports and type in the search box under the Share button. To search every date at once, use the magnifier icon.</p>
+    <h3>How do I delete everything?</h3>
+    <p>Gear icon, then <strong>Clear all</strong> at the bottom. Export a backup first: it cannot be undone.</p>
     <h3>Who can see my expenses?</h3>
-    <p>Nobody but you. Read the <a href="index.html">Privacy Policy</a>.</p>
+    <p>Nobody but you. Ads never see them. Read the <a href="index.html">Privacy Policy</a>.</p>
   </section>
 </main>
 <footer>
-  ExpenseBook 1.1.0 &middot; Last updated 14 December 2026 &middot; cloud9ngo &middot; <a href="index.html">Privacy Policy</a>
+  ExpenseBook 1.4.0 &middot; Last updated 15 December 2026 &middot; cloud9ngo &middot; <a href="index.html">Privacy Policy</a>
 </footer>
 </body>
 </html>
