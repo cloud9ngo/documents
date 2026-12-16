@@ -9,6 +9,7 @@
   * { box-sizing: border-box; }
   body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--text); background:var(--bg); line-height:1.6; }
   header { background:linear-gradient(135deg,var(--accent),var(--primary)); color:#fff; padding:40px 20px; text-align:center; }
+  header .logo { display:block; width:96px; height:96px; margin:0 auto 14px; border-radius:22px; box-shadow:0 0 0 2px rgba(255,255,255,.55), 0 6px 18px rgba(0,0,0,.25); }
   header h1 { margin:0 0 6px; font-size:2rem; }
   header p { margin:0; opacity:.9; }
   main { max-width:1000px; margin:0 auto; padding:8px 20px 48px; }
@@ -39,6 +40,7 @@
 </head>
 <body>
 <header>
+  <img class="logo" src="images/logo.png" alt="ExpenseBook logo" width="96" height="96">
   <h1>ExpenseBook – Help</h1>
   <p>Just enter what you spent and how much. Everything else is automatic.</p>
   <p style="font-size:.9em;opacity:.85">Version 1.5.0 &middot; Last updated 16 December 2026</p>
