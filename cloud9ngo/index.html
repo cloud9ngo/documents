@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cloud9ngo – Simple Android apps for everyday life</title>
+<meta name="description" content="cloud9ngo makes Android apps in the simplest way possible: Maths Sprint Lite, Day Mark and ExpenseBook.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232c3e8f'/%3E%3Cpath d='M20 44a10 10 0 0 1 0-20 13 13 0 0 1 25 3 8.5 8.5 0 0 1-1 17z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --ink:#1c1f33; --muted:#5e6378; --bg:#f7f8fc; --card:#ffffff; --line:#e3e6f0;
+    --brand:#2c3e8f; --brand2:#5b8def; --sky:#e9efff;
+    --maths:#4f5a92; --maths2:#8f9be0; --day:#b8325f; --day2:#e0794f; --exp:#0f766e; --exp2:#2bb39f;
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); line-height:1.6; }
+  a { color:var(--brand); }
+  img { max-width:100%; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 20px; }
+
+  /* top bar */
+  .top { position:sticky; top:0; z-index:10; background:rgba(247,248,252,.85); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+  .top .wrap { display:flex; align-items:center; justify-content:space-between; height:60px; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:700; font-size:1.15rem; color:var(--ink); text-decoration:none; }
+  .brand svg { width:34px; height:34px; }
+  .top nav a { color:var(--muted); text-decoration:none; margin-left:20px; font-size:.95rem; }
+  .top nav a:hover { color:var(--brand); }
+
+  /* hero */
+  .hero { position:relative; overflow:hidden; background:linear-gradient(160deg,#1f2d6e 0%,#2c3e8f 45%,#5b8def 100%); color:#fff; }
+  .hero .wrap { display:grid; grid-template-columns:1.1fr 1fr; gap:40px; align-items:center; padding-top:72px; padding-bottom:88px; position:relative; z-index:1; }
+  .hero h1 { font-size:clamp(2.1rem,4.6vw,3.3rem); line-height:1.12; margin:0 0 18px; letter-spacing:-.02em; }
+  .hero h1 em { font-style:normal; color:#ffd479; }
+  .hero p.lead { font-size:1.15rem; opacity:.92; margin:0 0 28px; max-width:520px; }
+  .pills { display:flex; flex-wrap:wrap; gap:10px; }
+  .pills span { background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.28); padding:6px 14px; border-radius:999px; font-size:.9rem; }
+  .btn { display:inline-block; background:#fff; color:var(--brand); font-weight:600; padding:12px 22px; border-radius:12px; text-decoration:none; margin-top:28px; box-shadow:0 6px 18px rgba(0,0,0,.18); }
+  .btn:hover { transform:translateY(-1px); }
+  .clouds { position:absolute; inset:0; pointer-events:none; opacity:.18; }
+
+  /* hero phone fan */
+  .fan { position:relative; height:440px; }
+  .fan .phone { position:absolute; top:20px; width:190px; }
+  .fan .p1 { left:4%; transform:rotate(-9deg) translateY(30px); }
+  .fan .p2 { left:50%; margin-left:-95px; z-index:2; top:0; }
+  .fan .p3 { right:4%; transform:rotate(9deg) translateY(30px); }
+
+  /* phone frame */
+  .phone { background:#111; padding:7px; border-radius:30px; box-shadow:0 18px 40px rgba(10,20,60,.35), inset 0 0 0 2px #333; }
+  .phone img { display:block; width:100%; aspect-ratio:9/19; object-fit:cover; object-position:top; border-radius:24px; background:#fff; }
+
+  /* sections */
+  section { padding:80px 0; }
+  .eyebrow { text-transform:uppercase; letter-spacing:.12em; font-size:.8rem; font-weight:700; color:var(--brand2); margin:0 0 8px; }
+  h2 { font-size:clamp(1.7rem,3vw,2.3rem); line-height:1.2; margin:0 0 14px; letter-spacing:-.01em; }
+  .sub { color:var(--muted); font-size:1.08rem; max-width:680px; margin:0 0 40px; }
+
+  /* principles */
+  .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:26px; }
+  .card .ico { width:48px; height:48px; border-radius:14px; background:var(--sky); display:grid; place-items:center; margin-bottom:14px; }
+  .card .ico svg { width:26px; height:26px; stroke:var(--brand); fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .card h3 { margin:0 0 6px; font-size:1.1rem; }
+  .card p { margin:0; color:var(--muted); }
+
+  /* app showcase */
+  .app { border-radius:28px; overflow:hidden; background:var(--card); border:1px solid var(--line); margin-bottom:40px; display:grid; grid-template-columns:1fr 1.15fr; }
+  .app .info { padding:44px 40px; }
+  .app .head { display:flex; align-items:center; gap:16px; margin-bottom:16px; }
+  .app .head img { width:64px; height:64px; border-radius:16px; box-shadow:0 4px 12px rgba(0,0,0,.15); }
+  .app .head h3 { margin:0; font-size:1.6rem; }
+  .app .tag { margin:0; font-weight:600; color:var(--c); }
+  .app p.desc { color:var(--muted); margin:0 0 18px; }
+  .app ul { list-style:none; padding:0; margin:0 0 24px; }
+  .app li { padding:6px 0 6px 30px; position:relative; }
+  .app li::before { content:""; position:absolute; left:0; top:11px; width:18px; height:18px; border-radius:50%; background:var(--c); opacity:.15; }
+  .app li::after { content:""; position:absolute; left:6px; top:15px; width:6px; height:9px; border:solid var(--c); border-width:0 2px 2px 0; transform:rotate(45deg); }
+  .links a { display:inline-block; margin:0 10px 10px 0; padding:9px 16px; border-radius:10px; text-decoration:none; font-weight:600; font-size:.93rem; }
+  .links a.primary { background:var(--c); color:#fff; }
+  .links a.ghost { border:1.5px solid var(--c); color:var(--c); }
+  .app .shots { background:linear-gradient(140deg,var(--c),var(--c2)); display:flex; justify-content:center; align-items:center; gap:16px; padding:40px 24px; position:relative; }
+  .app .shots .phone { width:31%; max-width:180px; }
+  .app .shots .phone:nth-child(2) { transform:translateY(-16px); }
+  .app .shots figcaption { position:absolute; bottom:12px; left:0; right:0; text-align:center; color:rgba(255,255,255,.85); font-size:.82rem; }
+  .app.flip { grid-template-columns:1.15fr 1fr; }
+  .app.flip .shots { order:-1; }
+  .maths { --c:var(--maths); --c2:var(--maths2); }
+  .day { --c:var(--day); --c2:var(--day2); }
+  .exp { --c:var(--exp); --c2:var(--exp2); }
+
+  /* promise strip */
+  .promise { background:linear-gradient(135deg,#1f2d6e,#2c3e8f); color:#fff; border-radius:28px; padding:48px 40px; display:grid; grid-template-columns:repeat(4,1fr); gap:24px; text-align:center; }
+  .promise b { display:block; font-size:2rem; line-height:1.1; color:#ffd479; }
+  .promise span { opacity:.88; font-size:.95rem; }
+
+  footer { border-top:1px solid var(--line); padding:36px 0 48px; color:var(--muted); font-size:.92rem; }
+  footer .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; gap:16px; }
+  footer a { color:var(--muted); margin-right:16px; }
+
+  @media (max-width:860px) {
+    .hero .wrap, .app, .app.flip { grid-template-columns:1fr; }
+    .app.flip .shots { order:0; }
+    .fan { height:360px; max-width:420px; margin:0 auto; width:100%; }
+    .fan .phone { width:150px; }
+    .fan .p2 { margin-left:-75px; }
+    .grid3 { grid-template-columns:1fr; }
+    .promise { grid-template-columns:repeat(2,1fr); }
+    .app .info { padding:32px 24px; }
+    .top nav a:not(:last-child) { display:none; }
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink:#e8e9f2; --muted:#a3a7bd; --bg:#12141f; --card:#1b1e2c; --line:#2b2f42; --sky:#262c48; --brand:#9db4ff; --brand2:#8fb0ff;
+            --maths:#8f9be0; --day:#f08ba8; --exp:#46c9b5; }
+    .top { background:rgba(18,20,31,.85); }
+    .links a.primary { color:#10121c; }
+    .maths { --c2:#4f5a92; } .day { --c2:#b8325f; } .exp { --c2:#0f766e; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2c3e8f"/><stop offset="1" stop-color="#5b8def"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#lg)"/><path d="M20 44a10 10 0 0 1 0-20 13 13 0 0 1 25 3 8.5 8.5 0 0 1-1 17z" fill="#fff"/><text x="33" y="40" font-size="13" font-weight="800" fill="#2c3e8f" text-anchor="middle" font-family="system-ui,sans-serif">9</text></svg>
+      cloud9ngo
+    </a>
+    <nav>
+      <a href="#about">What we do</a>
+      <a href="#apps">Our apps</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <svg class="clouds" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="#fff">
+      <path d="M120 140a40 40 0 0 1 0-80 52 52 0 0 1 100 12 34 34 0 0 1-4 68z"/>
+      <path d="M980 110a30 30 0 0 1 0-60 40 40 0 0 1 76 9 26 26 0 0 1-3 51z"/>
+      <path d="M700 470a46 46 0 0 1 0-92 60 60 0 0 1 116 14 39 39 0 0 1-5 78z"/>
+      <path d="M40 440a26 26 0 0 1 0-52 34 34 0 0 1 66 8 22 22 0 0 1-3 44z"/>
+    </g>
+  </svg>
+  <div class="wrap">
+    <div>
+      <h1>Simple apps.<br>Nothing <em>extra</em>.</h1>
+      <p class="lead">cloud9ngo makes Android apps in the simplest way possible. Each app does one everyday job well, without piles of features, sign-ups or clutter.</p>
+      <div class="pills">
+        <span>No sign-up</span><span>Your data stays on your phone</span><span>Works offline</span><span>Free to use</span>
+      </div>
+      <a class="btn" href="#apps">See our apps &darr;</a>
+    </div>
+    <div class="fan" aria-hidden="true">
+      <div class="phone p1"><img src="../maths-sprint-lite/images/02-home.png" alt=""></div>
+      <div class="phone p2"><img src="../day-mark/images/01-home.png" alt=""></div>
+      <div class="phone p3"><img src="../expense-book/images/02-daily.png" alt=""></div>
+    </div>
+  </div>
+</div>
+
+<main>
+  <section id="about">
+    <div class="wrap">
+      <p class="eyebrow">What we do</p>
+      <h2>Small, focused apps for everyday life</h2>
+      <p class="sub">Most apps try to do everything. We go the other way: we pick one task, make it quick and clear, and leave out whatever gets in the way. Open the app, do the job, get on with your day.</p>
+      <div class="grid3">
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg></div>
+          <h3>Simple by design</h3>
+          <p>One clear purpose per app, a few screens and big, readable controls. No learning curve.</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+          <h3>Private by default</h3>
+          <p>No accounts and no logins. What you enter is stored on your own phone, not on our servers.</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></div>
+          <h3>Free, fair and light</h3>
+          <p>Every feature is free. A small banner ad keeps the lights on, and you can remove it once, for good.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="apps" style="padding-top:20px">
+    <div class="wrap">
+      <p class="eyebrow">Our apps</p>
+      <h2>Three apps, three everyday jobs</h2>
+      <p class="sub">Practise mental maths, remember important dates and keep track of what you spend.</p>
+
+      <article class="app maths">
+        <div class="info">
+          <div class="head">
+            <img src="../maths-sprint-lite/images/logo.png" alt="Maths Sprint Lite logo">
+            <div><h3>Maths Sprint Lite</h3><p class="tag">Faster. Sharper. Every day.</p></div>
+          </div>
+          <p class="desc">A mental-maths practice app for school and college students, abacus learners and anyone preparing for competitive exams. Pick a time and an operation, and start a timed sprint.</p>
+          <ul>
+            <li>Quick tests of 2, 5, 7 or 10 minutes</li>
+            <li>Addition to cube roots, mixed as you like</li>
+            <li>Custom tests with your own limits and marking</li>
+            <li>Instant results, wrong answers and your top 5 scores</li>
+          </ul>
+          <div class="links">
+            <a class="primary" href="../maths-sprint-lite/help.html">How it works</a>
+            <a class="ghost" href="../maths-sprint-lite/index.html">Privacy policy</a>
+          </div>
+        </div>
+        <figure class="shots">
+          <div class="phone"><img src="../maths-sprint-lite/images/02-home.png" alt="Home page with time limit and operations" loading="lazy"></div>
+          <div class="phone"><img src="../maths-sprint-lite/images/05-practice.png" alt="A question being answered" loading="lazy"></div>
+          <div class="phone"><img src="../maths-sprint-lite/images/06-results.png" alt="Results page" loading="lazy"></div>
+        </figure>
+      </article>
+
+      <article class="app day flip">
+        <div class="info">
+          <div class="head">
+            <img src="../day-mark/images/logo.png" alt="Day Mark logo">
+            <div><h3>Day Mark</h3><p class="tag">Never forget an important date.</p></div>
+          </div>
+          <p class="desc">Birthdays, wedding anniversaries, remembrance days and any other date that matters, kept in one place. See your month at a glance and get a reminder on the day.</p>
+          <ul>
+            <li>Month view with today highlighted and a countdown</li>
+            <li>Shows the years completed, like Birthday (30)</li>
+            <li>Reminders on the day, even offline</li>
+            <li>Groups for family, friends and office, plus CSV import and export</li>
+          </ul>
+          <div class="links">
+            <a class="primary" href="../day-mark/help.html">How it works</a>
+            <a class="ghost" href="../day-mark/index.html">Privacy policy</a>
+          </div>
+        </div>
+        <figure class="shots">
+          <div class="phone"><img src="../day-mark/images/01-home.png" alt="Home: December with today highlighted" loading="lazy"></div>
+          <div class="phone"><img src="../day-mark/images/02-add-edit.png" alt="Add or edit an event" loading="lazy"></div>
+          <div class="phone"><img src="../day-mark/images/07-home-dark.png" alt="Dark theme" loading="lazy"></div>
+        </figure>
+      </article>
+
+      <article class="app exp">
+        <div class="info">
+          <div class="head">
+            <img src="../expense-book/images/logo.png" alt="ExpenseBook logo">
+            <div><h3>ExpenseBook</h3><p class="tag">Enter what you spent. That's it.</p></div>
+          </div>
+          <p class="desc">Type a name and an amount, tap Add. ExpenseBook works out the daily, monthly and yearly totals for you, with no currency symbol so it suits any country.</p>
+          <ul>
+            <li>One-tap entry with daily totals and undo</li>
+            <li>Yearly and month-by-month reports</li>
+            <li>Search any expense across all dates</li>
+            <li>Share a month, export CSV or back up to Google Drive</li>
+          </ul>
+          <div class="links">
+            <a class="primary" href="../expense-book/help.html">How it works</a>
+            <a class="ghost" href="../expense-book/index.html">Privacy policy</a>
+          </div>
+        </div>
+        <figure class="shots">
+          <div class="phone"><img src="../expense-book/images/02-daily.png" alt="Daily screen with today's expenses" loading="lazy"></div>
+          <div class="phone"><img src="../expense-book/images/04-reports.png" alt="Yearly report with a total for each month" loading="lazy"></div>
+          <div class="phone"><img src="../expense-book/images/13-dark.png" alt="The Daily screen in the dark theme" loading="lazy"></div>
+        </figure>
+      </article>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="promise">
+        <div><b>3</b><span>Android apps</span></div>
+        <div><b>0</b><span>Accounts needed</span></div>
+        <div><b>100%</b><span>Features free</span></div>
+        <div><b>1</b><span>Job per app, done well</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>&copy; 2026 cloud9ngo &middot; Simple Android apps for everyday life</div>
+    <div>
+      <a href="../maths-sprint-lite/help.html">Maths Sprint Lite</a>
+      <a href="../day-mark/help.html">Day Mark</a>
+      <a href="../expense-book/help.html">ExpenseBook</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
