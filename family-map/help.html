@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family Map – Help</title>
+<style>
+  :root { --primary:#1f6b4a; --accent:#f2b84b; --bg:#f4f9f6; --card:#e3efe8; --text:#1b1c1a; --muted:#5b605c; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--text); background:var(--bg); line-height:1.6; }
+  header { background:linear-gradient(135deg,#2e8f68,#1b5e45); color:#fff; padding:40px 20px; text-align:center; }
+  header .logo { display:block; width:96px; height:96px; margin:0 auto 14px; border-radius:22px; box-shadow:0 0 0 2px rgba(255,255,255,.55), 0 6px 18px rgba(0,0,0,.25); }
+  header h1 { margin:0 0 6px; font-size:2rem; }
+  header p { margin:0; opacity:.92; }
+  main { max-width:860px; margin:0 auto; padding:8px 20px 48px; }
+  nav { background:var(--card); border-radius:14px; padding:14px 20px; margin:24px 0; }
+  nav a { color:var(--primary); text-decoration:none; margin-right:14px; white-space:nowrap; display:inline-block; }
+  nav a:hover { text-decoration:underline; }
+  section { margin:40px 0; }
+  h2 { color:var(--primary); border-bottom:2px solid var(--card); padding-bottom:6px; }
+  table { border-collapse:collapse; width:100%; margin:12px 0; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid #cfe0d6; vertical-align:top; }
+  th { background:var(--card); }
+  code { background:var(--card); padding:1px 6px; border-radius:6px; }
+  .tip { background:var(--card); border-left:4px solid var(--primary); padding:10px 14px; border-radius:8px; margin:14px 0; }
+  figure.shot { float:right; width:230px; margin:0 0 16px 24px; }
+  figure.shot img { width:100%; height:auto; border-radius:18px; border:1px solid #c3d6cb; box-shadow:0 4px 14px rgba(0,0,0,.14); display:block; }
+  figure.shot figcaption { font-size:.85rem; color:var(--muted); text-align:center; margin-top:6px; }
+  section::after { content:""; display:block; clear:both; }
+  @media (max-width:640px) { figure.shot { float:none; margin:12px auto; width:min(260px,70vw); } }
+  footer { text-align:center; color:var(--muted); font-size:.9rem; padding:24px 20px 40px; }
+  a { color:var(--primary); }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#101411; --card:#1b2520; --text:#e2e3df; --muted:#a6aba7; --primary:#8fd5b0; }
+    th, td { border-color:#33423a; }
+    figure.shot img { border-color:#33423a; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <img class="logo" src="images/logo.png" alt="Family Map logo" width="96" height="96">
+  <h1>Family Map – Help</h1>
+  <p>A simple family tree that stays on your phone.</p>
+  <p style="font-size:.9em;opacity:.85">Version 1.1.0 &middot; Last updated 18 December 2026</p>
+</header>
+<main>
+  <nav aria-label="Contents">
+    <a href="#start">Getting started</a>
+    <a href="#tree">The tree</a>
+    <a href="#person">Add and edit people</a>
+    <a href="#photo">Photos</a>
+    <a href="#id">Unique ID</a>
+    <a href="#relatives">Add relatives</a>
+    <a href="#partners">Partners</a>
+    <a href="#rules">What is blocked</a>
+    <a href="#profile">Profile and delete</a>
+    <a href="#search">Search</a>
+    <a href="#backup">Backup</a>
+    <a href="#ads">Ads</a>
+    <a href="#feedback">Feedback</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+
+  <section id="start">
+    <h2>Getting started</h2>
+    <figure class="shot"><img src="images/01-tree.png" alt="The tree with the Weber and Dubois families" loading="lazy"><figcaption>The tree, centred on Lukas</figcaption></figure>
+    <p>Family Map keeps your family tree in one place: people, their photos and how they are
+    related. There is no sign-up and no login. Everything is stored on your phone and the tree works
+    without an internet connection (only the ad banner needs one).</p>
+    <p>The first time, tap <strong>Add the first person</strong>, for example <em>Anna Dubois</em>.
+    Then open her profile and add her parents, partner and children from there.</p>
+    <div class="tip">The app does not keep your data anywhere else. Uninstalling it deletes the tree,
+    so make a <a href="#backup">backup</a> now and then.</div>
+  </section>
+
+  <section id="tree">
+    <h2>The tree</h2>
+    <p>The tree is the home screen. Each person is a card with a photo and a name.</p>
+    <table>
+      <tr><th>Zoom and move</th><td>Pinch to zoom, drag to move around. The <strong>+</strong> and <strong>&minus;</strong> buttons also zoom, and the target button centres the tree on the focus person again.</td></tr>
+      <tr><th>Open a person</th><td>Tap a card to open the profile.</td></tr>
+      <tr><th>Partners</th><td>Partners sit side by side, in partner order. The line between them is <strong>solid</strong> for a current partner (married, partner, engaged) and <strong>dashed</strong> for a former one, labelled <em>div.</em> (divorced), <em>sep.</em> (separated) or <em>wid.</em> (widowed).</td></tr>
+      <tr><th>Children</th><td>Each couple's children hang from the line between that couple, so the children of different marriages stay apart. A person with several partners sits in a row with them.</td></tr>
+      <tr><th>Deceased people</th><td>Shown with a grey card and a small † marker.</td></tr>
+      <tr><th>Focus person</th><td>The highlighted card. Search for someone, or open a profile and tap <strong>Show in tree</strong>, and the view re-centres on them.</td></tr>
+      <tr><th>One card per person</th><td>A person linked from two relationships still appears once.</td></tr>
+      <tr><th>Dark theme</th><td>Family Map follows your phone's light or dark setting and its font size.</td></tr>
+    </table>
+    <figure class="shot" style="clear:right"><img src="images/08-tree-dark.png" alt="The tree in the dark theme" loading="lazy"><figcaption>Dark theme</figcaption></figure>
+  </section>
+
+  <section id="person">
+    <h2>Add and edit people</h2>
+    <figure class="shot"><img src="images/05-edit-person.png" alt="Edit person: photo, name, gender, status, notes" loading="lazy"><figcaption>Edit person</figcaption></figure>
+    <ol>
+      <li>Tap the <strong>person+</strong> button at the top of the tree.</li>
+      <li>Enter the <strong>name</strong> (required, up to 100 characters), for example <em>Lukas Weber</em>. Two people may have the same name.</li>
+      <li>Choose the <strong>gender</strong>: Male, Female or Other. Nothing is chosen to start with; you must pick one.</li>
+      <li>Choose the <strong>status</strong>: Alive (the default) or Deceased.</li>
+      <li>Add <strong>notes</strong> if you like (up to 2,000 characters, several lines), for example <em>Loves a croissant on Sunday.</em></li>
+      <li>Add a <a href="#photo">photo</a> if you have one, then tap <strong>Save</strong>.</li>
+    </ol>
+    <p>You can edit everything except the unique ID. When you mark someone as Deceased and they have a
+    Married partner, the app asks whether to change that partner's status to Widowed.</p>
+  </section>
+
+  <section id="photo">
+    <h2>Photos</h2>
+    <p>Tap the photo circle on the form and choose <strong>Choose from gallery</strong> or
+    <strong>Take a photo</strong>. The gallery uses your phone's photo picker, which needs no storage
+    permission. The camera asks for permission only when you use it.</p>
+    <p>Then crop the picture: pinch to zoom, drag to move, and use <strong>Rotate 90°</strong> to turn it. The
+    square frame is what is saved, and the small circle shows how it will look on the profile. Tap
+    <strong>Done</strong>. The picture is saved as a small square JPEG in the app's private storage and the
+    original is not kept. You can replace or remove the photo at any time. Without a photo the card shows a
+    placeholder icon.</p>
+  </section>
+
+  <section id="id">
+    <h2>Unique ID</h2>
+    <p>Every person gets an ID such as <code>P7K3QX9</code> when they are saved. It never changes and
+    appears on the profile with a <strong>copy</strong> button. The ID is how the same person can be linked
+    from any relationship without entering them twice: for example Pierre is the father of both Anna and
+    Sofia, and there is only one Pierre.</p>
+  </section>
+
+  <section id="relatives">
+    <h2>Add relatives</h2>
+    <figure class="shot"><img src="images/03-relatives.png" alt="Profile: parents, partners and children" loading="lazy"><figcaption>Parents, partners and children on a profile</figcaption></figure>
+    <p>Open a person's profile and tap <strong>Add parent</strong>, <strong>Add child</strong> or
+    <strong>Add spouse / partner</strong>. Each of them offers two ways:</p>
+    <ol>
+      <li><strong>Create new person</strong>: fills in a new person, then links them.</li>
+      <li><strong>Link existing person</strong>: type or paste a unique ID, or pick from the searchable list. The app shows the person's name and photo so you can confirm before linking.</li>
+    </ol>
+    <figure class="shot" style="clear:right"><img src="images/06-link-existing.png" alt="Link existing person: search by name or ID" loading="lazy"><figcaption>Link an existing person</figcaption></figure>
+    <p><strong>Parent type.</strong> For a parent or a child you also choose <em>Biological</em> (the default),
+    <em>Adoptive</em>, <em>Step</em> or <em>Foster</em>.</p>
+    <figure class="shot" style="clear:right"><img src="images/04-add-child.png" alt="Add child: who is the other parent?" loading="lazy"><figcaption>Who is the other parent?</figcaption></figure>
+    <p><strong>Adding a child.</strong> The app asks who the other parent is. It lists all of the person's
+    partners, current and former, plus <em>Someone else</em> and <em>Unknown</em>. That keeps the children
+    of Lukas and Petra apart from the children of Lukas and Anna.</p>
+    <p>To remove a connection without deleting anyone, tap the link-off button next to a relative (or use
+    the menu next to a partner).</p>
+  </section>
+
+  <section id="partners">
+    <h2>Partners</h2>
+    <p>When you add a partner you choose the status: <em>Married</em> (the default), <em>Partner
+    (unmarried)</em>, <em>Engaged</em>, <em>Separated</em>, <em>Divorced</em> or <em>Widowed</em>. A couple
+    has one link only. If they divorce and marry again, use the menu next to the partner and
+    <strong>Change status</strong> back to Married instead of adding a second link.</p>
+    <table>
+      <tr><th>Several partners</th><td>A person can have any number over time: Lukas has a divorced first wife, Petra, and a current second wife, Anna. The partners appear in order (1st, 2nd, &hellip;).</td></tr>
+      <tr><th>Reorder</th><td>Use the menu next to a partner: <strong>Move earlier</strong> or <strong>Move later</strong>.</td></tr>
+      <tr><th>Warning</th><td>If someone has more than one partner who is Married or Partner at the same time, the app shows a warning. It is allowed; just check it is right.</td></tr>
+    </table>
+  </section>
+
+  <section id="rules">
+    <h2>What is blocked</h2>
+    <p>The app refuses links that cannot be right, and tells you why:</p>
+    <table>
+      <tr><th>A third biological parent</th><td>A person has at most two biological parents. Adoptive, step and foster parents are extra and have no limit.</td></tr>
+      <tr><th>Linking someone to themselves</th><td>Not possible.</td></tr>
+      <tr><th>A loop</th><td>Nobody can be their own ancestor or descendant, for example making Hans the child of his own grandson.</td></tr>
+      <tr><th>The same link twice</th><td>Two people already linked in that way cannot be linked again.</td></tr>
+    </table>
+  </section>
+
+  <section id="profile">
+    <h2>Profile and delete</h2>
+    <figure class="shot"><img src="images/02-profile.png" alt="Profile of Lukas Weber with unique ID" loading="lazy"><figcaption>A profile</figcaption></figure>
+    <p>The profile shows the photo, name, gender, status, the unique ID (with a copy button), notes and all
+    relatives. Tap a relative to open their profile. The pencil edits the person. <strong>Show in tree</strong>
+    makes them the focus of the tree.</p>
+    <p>The bin deletes the person. First the app lists the relationships that will be removed, for example
+    <em>Parent of: Mia Weber</em>, and asks you to confirm. The other people stay in the tree.</p>
+  </section>
+
+  <section id="search">
+    <h2>Search</h2>
+    <p>Tap the magnifier on the tree and type part of a name or a unique ID. Tap a result and the tree
+    centres on that person. The same search is used when you link an existing person.</p>
+  </section>
+
+  <section id="backup">
+    <h2>Backup: export and import</h2>
+    <figure class="shot"><img src="images/07-settings.png" alt="Settings and backup" loading="lazy"><figcaption>Settings and backup</figcaption></figure>
+    <p>Open the gear on the tree. <strong>Export tree</strong> saves everything (people, relationships and
+    photos) in one file named like <code>family-tree-2026-12-18.zip</code>. Choose <em>Save to device</em>
+    (Downloads, Drive and so on) or <em>Share</em> (email, chat). Keep the file somewhere safe.</p>
+    <p><strong>Import tree</strong> lets you pick such a file, on this or another phone. The app checks it
+    first and shows how many people, relationships and photos it holds. Then choose:</p>
+    <table>
+      <tr><th>Replace</th><td>Deletes the current tree and loads the backup (after you confirm).</td></tr>
+      <tr><th>Merge</th><td>Adds new people. If a person is in both, the newer record is kept.</td></tr>
+    </table>
+    <p>A broken or unknown file is rejected with a message and your tree stays as it was.</p>
+    <div class="tip">After about 20 changes the tree shows a reminder to export a backup. Uninstalling the app
+    deletes its data, so a backup file is your safety copy.</div>
+  </section>
+
+  <section id="ads">
+    <h2>Ads and privacy choices</h2>
+    <p>Family Map is free and shows a small banner ad at the top of the screen. It has every feature. In the
+    European Economic Area, the UK and other regions where the law requires it, the app asks for your consent
+    before any ad is loaded. You can change your choice at any time in <strong>Settings and backup &rarr; Ad
+    privacy choices</strong> (shown where it applies). Your family data is never used for ads. See the
+    <a href="index.html">Privacy Policy</a>.</p>
+  </section>
+
+  <section id="feedback">
+    <h2>Feedback</h2>
+    <p>Write to <a href="mailto:cloud9ngo@gmail.com">cloud9ngo@gmail.com</a>. We read every message.
+    See also the <a href="index.html">Privacy Policy</a>.</p>
+  </section>
+
+  <section id="faq">
+    <h2>Frequently asked questions</h2>
+    <p><strong>Where is my data stored?</strong><br>
+    Only on your phone, in the app's private storage. Use Export to keep a backup file.</p>
+    <p><strong>I got a new phone. How do I move my tree?</strong><br>
+    Export on the old phone, send the file over (for example by email to yourself or through Drive), install
+    Family Map on the new phone, then Import and choose Replace.</p>
+    <p><strong>I added the same person twice.</strong><br>
+    Use <strong>Link existing person</strong> with the unique ID instead of creating a new person. To fix a
+    duplicate, link the relatives to one of the two people, then delete the other.</p>
+    <p><strong>Why can I not add a third parent?</strong><br>
+    A person has at most two biological parents. Choose <em>Adoptive</em>, <em>Step</em> or <em>Foster</em>
+    for any extra parent.</p>
+    <p><strong>The tree is big. How do I find someone?</strong><br>
+    Use the search (magnifier). The tree centres on the person you pick.</p>
+    <p><strong>Can I add dates of birth or places?</strong><br>
+    Not in this version. Use the notes field.</p>
+  </section>
+</main>
+<footer>
+  Family Map 1.1.0 &middot; Last updated 18 December 2026 &middot; cloud9ngo &middot; <a href="index.html">Privacy Policy</a>
+</footer>
+</body>
+</html>
