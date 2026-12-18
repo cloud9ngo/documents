@@ -42,7 +42,7 @@
   <img class="logo" src="images/logo.png" alt="Family Map Lite logo" width="96" height="96">
   <h1>Family Map Lite – Help</h1>
   <p>A simple family tree that stays on your phone.</p>
-  <p style="font-size:.9em;opacity:.85">Version 1.4.0 &middot; Last updated 18 December 2026</p>
+  <p style="font-size:.9em;opacity:.85">Version 1.5.0 &middot; Last updated 18 December 2026</p>
 </header>
 <main>
   <nav aria-label="Contents">
@@ -56,6 +56,7 @@
     <a href="#rules">What is blocked</a>
     <a href="#profile">Profile and delete</a>
     <a href="#search">Search</a>
+    <a href="#finder">Relationship finder</a>
     <a href="#backup">Backup</a>
     <a href="#ads">Ads</a>
     <a href="#feedback">Feedback</a>
@@ -145,8 +146,7 @@
     automatically for people who share a parent. To add a brother or sister, use <strong>Add child</strong> on
     the parent again. The same screen asks for the <strong>Position among the children</strong> (1 = eldest;
     the next free number is suggested). The tree shows the children from left to right in that order. To
-    move a child later, open the parent's profile, tap the menu next to the child and choose
-    <strong>Change position</strong>.</p>
+    change a child's place later, open the parent's profile, tap the menu next to the child and choose <strong>Move earlier</strong> or <strong>Move later</strong>.</p>
     <p>To remove a connection without deleting anyone, tap the link-off button next to a parent (or use
     the menu next to a partner or child).</p>
   </section>
@@ -189,6 +189,26 @@
     <h2>Search</h2>
     <p>Tap the magnifier on the tree and type part of a name or a unique ID. Tap a result and the tree
     centres on that person. The same search is used when you link an existing person.</p>
+  </section>
+
+  <section id="finder">
+    <h2>Relationship finder</h2>
+    <p>Open a person's profile and tap <strong>Find relationship</strong>. That person is the first person;
+    tap the second card to search for the other one (by name or unique ID). The app then shows how the second
+    person is related to the first, in plain words, for example <em>Sofia is Lukas's niece</em> or
+    <em>Leo is Mia's 1st cousin once removed</em>.</p>
+    <ul>
+      <li><strong>The chain.</strong> Under each answer the people between them are listed step by step
+      (child of, parent of, married to, ...).</li>
+      <li><strong>Several connections.</strong> If two people are related in more than one way, every way is
+      listed, for example an uncle who is also the husband of an aunt. Brothers and sisters with the same two
+      parents are one connection, shown as <em>Through Lukas &amp; Anna</em>.</li>
+      <li><strong>Marriage.</strong> In-laws are named too (father-in-law, daughter-in-law, brother-in-law...). A
+      marriage that only repeats a direct relationship, like a grandmother's husband who is also the
+      grandfather, is left out.</li>
+      <li><strong>Adopted, step and foster links</strong> are marked.</li>
+      <li>Use the swap button to turn the question around.</li>
+    </ul>
   </section>
 
   <section id="backup">
@@ -252,7 +272,7 @@
   </section>
 </main>
 <footer>
-  Family Map Lite 1.4.0 &middot; Last updated 18 December 2026 &middot; cloud9ngo &middot; <a href="index.html">Privacy Policy</a>
+  Family Map Lite 1.5.0 &middot; Last updated 18 December 2026 &middot; cloud9ngo &middot; <a href="index.html">Privacy Policy</a>
 </footer>
 </body>
 </html>
