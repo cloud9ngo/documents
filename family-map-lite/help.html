@@ -42,7 +42,7 @@
   <img class="logo" src="images/logo.png" alt="Family Map Lite logo" width="96" height="96">
   <h1>Family Map Lite – Help</h1>
   <p>A simple family tree that stays on your phone.</p>
-  <p style="font-size:.9em;opacity:.85">Version 1.5.0 &middot; Last updated 18 December 2026</p>
+  <p style="font-size:.9em;opacity:.85">Version 1.7.0 &middot; Last updated 20 December 2026</p>
 </header>
 <main>
   <nav aria-label="Contents">
@@ -80,14 +80,17 @@
     <p>The tree is the home screen. Each person is a card with a photo and a name.</p>
     <table>
       <tr><th>Zoom and move</th><td>Pinch to zoom, drag to move around. The <strong>+</strong> and <strong>&minus;</strong> buttons also zoom, and the target button centres the tree on the focus person again.</td></tr>
-      <tr><th>Open a person</th><td>Tap a card to open the profile.</td></tr>
+      <tr><th>Open a person</th><td><strong>Tap</strong> a card to show only that person's family: their parents, partners and children. Everyone else is hidden, and the <strong>tree</strong> button (bottom right) brings the whole tree back. <strong>Press and hold</strong> a card to open the profile with the details.</td></tr>
+      <tr><th>Hidden parents</th><td>On the whole tree, the parents of someone who married into the family (for example a husband's parents next to his wife's family) are not drawn, so the lines stay clear. A small <strong>family-tree mark</strong> on the card tells you they exist; tap the card to see them.</td></tr>
+      <tr><th>Home</th><td>Tap the <strong>Family Map Lite</strong> title or logo at any time to return to the whole tree, centred on the first person you added.</td></tr>
       <tr><th>Partners</th><td>Partners sit side by side, in partner order. The line between them is <strong>solid</strong> for a current partner (married, partner, engaged) and <strong>dashed</strong> for a former one, labelled <em>div.</em> (divorced), <em>sep.</em> (separated) or <em>wid.</em> (widowed).</td></tr>
-      <tr><th>Children</th><td>Each couple's children hang from the line between that couple, so the children of different marriages stay apart. A person with several partners sits in a row with them.</td></tr>
+      <tr><th>Children</th><td>Each couple's children hang from the line between that couple, so the children of different marriages stay apart. A person with one parent only (for example a child whose other parent is not in the tree) hangs from that parent. When several families put children on the same row, each family gets its own line height and colour (grey, copper, plum or brown), so you can follow whose children are whose. A person with several partners sits in a row with them.</td></tr>
       <tr><th>Deceased people</th><td>Shown with a grey card and a small flower marker.</td></tr>
       <tr><th>Focus person</th><td>The highlighted card. Search for someone, or open a profile and tap <strong>Show in tree</strong>, and the view re-centres on them.</td></tr>
       <tr><th>One card per person</th><td>A person linked from two relationships still appears once.</td></tr>
       <tr><th>Dark theme</th><td>Family Map Lite follows your phone's light or dark setting and its font size.</td></tr>
     </table>
+    <figure class="shot" style="clear:right"><img src="images/10-family-view.png" alt="Tapping Anna shows only her family" loading="lazy"><figcaption>Tap Anna: only her family</figcaption></figure>
     <figure class="shot" style="clear:right"><img src="images/08-tree-dark.png" alt="The tree in the dark theme" loading="lazy"><figcaption>Dark theme</figcaption></figure>
   </section>
 
@@ -193,7 +196,9 @@
 
   <section id="finder">
     <h2>Relationship finder</h2>
-    <p>Open a person's profile and tap <strong>Find relationship</strong>. That person is the first person;
+    <figure class="shot"><img src="images/11-relationship.png" alt="Relationship finder: Sofia is Anna's sister" loading="lazy"><figcaption>How two people are related</figcaption></figure>
+    <figure class="shot" style="clear:right"><img src="images/12-relationship-tree.png" alt="Show on tree: only the connection and partners" loading="lazy"><figcaption>Show on tree</figcaption></figure>
+    <p>Tap the <strong>Relationship finder</strong> button on the front page (or open a person's profile and tap <strong>Find relationship</strong>). That person is the first person;
     tap the second card to search for the other one (by name or unique ID). The app then shows how the second
     person is related to the first, in plain words, for example <em>Sofia is Lukas's niece</em> or
     <em>Leo is Mia's 1st cousin once removed</em>.</p>
@@ -208,6 +213,7 @@
       grandfather, is left out.</li>
       <li><strong>Adopted, step and foster links</strong> are marked.</li>
       <li>Use the swap button to turn the question around.</li>
+      <li><strong>Show on tree.</strong> Under each connection, tap <strong>Show on tree</strong>: the tree shows only the people on that connection and their partners. Tap the cross in the banner, or any card, to go back.</li>
     </ul>
   </section>
 
@@ -223,19 +229,20 @@
       <tr><th>Replace</th><td>Deletes the current tree and loads the backup (after you confirm).</td></tr>
       <tr><th>Merge</th><td>Adds new people. If a person is in both, the newer record is kept.</td></tr>
     </table>
+    <p>Exported files contain names, relationships and notes, not pictures; importing keeps the pictures already on your phone.</p>
     <p>A broken or unknown file is rejected with a message and your tree stays as it was.</p>
     <div class="tip">After about 20 changes the tree shows a reminder to export a backup. Uninstalling the app
     deletes its data, so a backup file is your safety copy.</div>
     <p><b>Automatic backup.</b> Android also backs up your tree and photos automatically to your own Google Drive
     (if backup is switched on under Settings &rarr; Google &rarr; Backup on your phone). When you install the app on a new
-    phone and sign in with the same Google account, your tree comes back. Android does this, not the app, and the
+    phone and sign in with the same Google account, your tree comes back. Android decides when it runs (usually once a day while the phone is idle, charging and on Wi-Fi); the app asks for a backup after every change. Android does this, not the app, and the
     backup is private to your Google account.</p>
   </section>
 
   <section id="ads">
     <h2>About, Remove ads and privacy choices</h2>
     <figure class="shot"><img src="images/09-about.png" alt="About screen with Remove ads" loading="lazy"><figcaption>About and Remove ads</figcaption></figure>
-    <p>Tap the <strong>i</strong> button next to Settings to open <strong>About</strong>. Every other screen has a
+    <p>Tap the <strong>Settings</strong> button, then <strong>About and remove ads</strong>. Every other screen has a
     <strong>Home</strong> button in the top bar that takes you straight back to the tree.</p>
     <p>Family Map Lite is free and shows a small banner ad at the top of the screen. It has every feature. If you
     prefer no ads, <strong>Remove ads</strong> on the About screen is a one-time payment through Google Play that works
@@ -272,7 +279,7 @@
   </section>
 </main>
 <footer>
-  Family Map Lite 1.5.0 &middot; Last updated 18 December 2026 &middot; cloud9ngo &middot; <a href="index.html">Privacy Policy</a>
+  Family Map Lite 1.7.0 &middot; Last updated 20 December 2026 &middot; cloud9ngo &middot; <a href="index.html">Privacy Policy</a>
 </footer>
 </body>
 </html>
