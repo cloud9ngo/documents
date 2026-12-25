@@ -43,13 +43,13 @@
   <img class="logo" src="images/logo.png" alt="ExpenseBook logo" width="96" height="96">
   <h1>ExpenseBook – Help</h1>
   <p>Just enter what you spent and how much. Everything else is automatic.</p>
-  <p style="font-size:.9em;opacity:.85">Version 2.0.0 &middot; Last updated 25 December 2026</p>
+  <p style="font-size:.9em;opacity:.85">Version 2.1.0 &middot; Last updated 25 December 2026</p>
 </header>
 <main>
   <nav aria-label="Contents">
     <a href="#start">Getting started</a>
     <a href="#add">Add an expense</a>
-    <a href="#delete">Delete and undo</a>
+    <a href="#delete">Edit, delete and undo</a>
     <a href="#days">Move between days</a>
     <a href="#reports">Reports</a>
     <a href="#share">Share a month</a>
@@ -98,12 +98,18 @@
   </section>
 
   <section id="delete">
-    <h2>Delete and undo</h2>
+    <h2>Edit, delete and undo</h2>
     <div class="step">
       <div class="text">
-        <p>Tap the red bin next to an expense. The app asks you to confirm, so nothing is lost by accident.</p>
-        <p>After you delete, a message appears at the bottom with an <strong>Undo</strong> button. Tap it within a few seconds to bring the expense back exactly as it was.</p>
+        <p><strong>Edit:</strong> tap an expense, or the pencil next to it, to change it. A box opens with the name, the amount and the day. Change what you need and tap <strong>Save</strong>, or <strong>Cancel</strong> to leave it as it was.</p>
+        <ul>
+          <li>The name and the amount follow the same rules as when you add an expense.</li>
+          <li>Tap the day to move the expense to another date. It then appears on that day instead.</li>
+          <li>After you save, a message appears at the bottom with an <strong>Undo</strong> button that puts the old details back.</li>
+        </ul>
+        <p><strong>Delete:</strong> tap the red bin next to an expense. The app asks you to confirm, so nothing is lost by accident. A message then appears with an <strong>Undo</strong> button; tap it within a few seconds to bring the expense back exactly as it was.</p>
       </div>
+      <figure><img src="images/14-edit.png" alt="Editing Espresso: name, amount and day" loading="lazy"><figcaption>Editing an expense</figcaption></figure>
       <figure><img src="images/03-delete.png" alt="Confirmation before deleting Espresso" loading="lazy"><figcaption>Confirming a delete</figcaption></figure>
     </div>
   </section>
@@ -233,7 +239,7 @@
     <h3>What happens if I uninstall the app or change phones?</h3>
     <p>Uninstalling deletes the expenses stored in the app. Back up first (Export CSV, or Back up to Drive in Settings), then import the file on the new phone.</p>
     <h3>Can I change an expense after adding it?</h3>
-    <p>Not yet. Delete the entry and add it again with the correct details.</p>
+    <p>Yes. Tap the expense, or the pencil next to it, change the name, amount or day, and tap <strong>Save</strong>. <strong>Undo</strong> puts the old details back (see <a href="#delete">Edit, delete and undo</a>).</p>
     <h3>Why is there no currency symbol?</h3>
     <p>So the app suits any country. Use whatever currency you like; the numbers are simply amounts.</p>
     <h3>An imported row was skipped. Why?</h3>
@@ -253,7 +259,7 @@
   </section>
 </main>
 <footer>
-  ExpenseBook 2.0.0 &middot; Last updated 25 December 2026 &middot; cloud9ngo &middot; <a href="index.html">Privacy Policy</a>
+  ExpenseBook 2.1.0 &middot; Last updated 25 December 2026 &middot; cloud9ngo &middot; <a href="index.html">Privacy Policy</a>
 </footer>
 </body>
 </html>
